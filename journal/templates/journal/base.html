@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}WebJournal{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'journal/styles.css' %}">
+    <script defer src="{% static 'journal/app.js' %}"></script>
+</head>
+<body>
+    <header class="header">
+        <div>
+            <h1>WebJournal</h1>
+            <p>Сервис для ведения посещаемости и успеваемости</p>
+        </div>
+        <nav class="nav">
+            <a href="{% url 'journal:dashboard' %}">Главная</a>
+            <a href="{% url 'journal:students' %}">Сводка по студентам</a>
+            <a href="/admin/">Администрирование</a>
+            {% if user.is_authenticated %}
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button class="link-button" type="submit">Выход</button>
+                </form>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="container">
+        {% if messages %}
+            <section class="messages-block">
+                {% for message in messages %}
+                    <div class="message message-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </section>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

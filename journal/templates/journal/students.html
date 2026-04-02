@@ -1,0 +1,51 @@
+{% extends 'journal/base.html' %}
+{% block title %}Сводка по студентам{% endblock %}
+{% block content %}
+<section class="card">
+    <div class="section-header">
+        <div>
+            <h2>Сводка по студентам</h2>
+            <p>Актуальные средние оценки и процент посещаемости</p>
+        </div>
+        <div class="filters">
+            <label for="group-filter">Группа</label>
+            <select id="group-filter">
+                <option value="">Все группы</option>
+                {% for group in groups %}
+                    <option value="{{ group.id }}">{{ group.name }}</option>
+                {% endfor %}
+            </select>
+            <button type="button" data-load="students">Показать</button>
+        </div>
+    </div>
+    <div id="students-container"></div>
+</section>
+
+<section class="card">
+    <h2>Выставить оценку</h2>
+    <form method="post" action="{% url 'journal:create_grade' %}" class="stack-form">
+        {% csrf_token %}
+        {{ grade_form.as_p }}
+        <button type="submit">Сохранить</button>
+    </form>
+</section>
+
+<section class="card">
+    <div class="section-header">
+        <div>
+            <h2>Журнал оценок</h2>
+        </div>
+        <div class="filters">
+            <label for="grades-group-filter">Группа</label>
+            <select id="grades-group-filter">
+                <option value="">Все группы</option>
+                {% for group in groups %}
+                    <option value="{{ group.id }}">{{ group.name }}</option>
+                {% endfor %}
+            </select>
+            <button type="button" data-load="grades-matrix">Показать</button>
+        </div>
+    </div>
+    <div id="grades-matrix-container"></div>
+</section>
+{% endblock %}

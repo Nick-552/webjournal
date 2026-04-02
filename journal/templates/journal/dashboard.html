@@ -1,0 +1,58 @@
+{% extends 'journal/base.html' %}
+{% block title %}Панель управления{% endblock %}
+{% block content %}
+<section class="cards-grid">
+    <article class="card stat-card"><h3>Студенты</h3><p>{{ stats.students_count }}</p></article>
+    <article class="card stat-card"><h3>Группы</h3><p>{{ stats.groups_count }}</p></article>
+    <article class="card stat-card"><h3>Дисциплины</h3><p>{{ stats.subjects_count }}</p></article>
+    <article class="card stat-card"><h3>Средний балл</h3><p>{{ stats.average_grade }}</p></article>
+</section>
+
+<section class="cards-grid content-grid">
+    <article class="card">
+        <h2>Добавить занятие</h2>
+        <form method="post" action="{% url 'journal:create_lesson' %}" class="stack-form">
+            {% csrf_token %}
+            {{ lesson_form.as_p }}
+            <button type="submit">Сохранить</button>
+        </form>
+    </article>
+
+    <article class="card">
+        <h2>Отметить посещаемость</h2>
+        <form method="post" action="{% url 'journal:create_attendance' %}" class="stack-form">
+            {% csrf_token %}
+            {{ attendance_form.as_p }}
+            <button type="submit">Сохранить</button>
+        </form>
+    </article>
+
+    <article class="card">
+        <h2>Выставить оценку</h2>
+        <form method="post" action="{% url 'journal:create_grade' %}" class="stack-form">
+            {% csrf_token %}
+            {{ grade_form.as_p }}
+            <button type="submit">Сохранить</button>
+        </form>
+    </article>
+</section>
+
+<section class="card">
+    <div class="section-header">
+        <div>
+            <h2>Посещаемость студентов</h2>
+        </div>
+        <div class="filters">
+            <label for="dashboard-group-filter">Группа</label>
+            <select id="dashboard-group-filter">
+                <option value="">Все группы</option>
+                {% for group in groups %}
+                    <option value="{{ group.id }}">{{ group.name }}</option>
+                {% endfor %}
+            </select>
+            <button type="button" data-load="attendance-matrix">Показать</button>
+        </div>
+    </div>
+    <div id="attendance-matrix-container"></div>
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ES2020",
+    "strict": false,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "outDir": "journal/static/journal/dist"
+  },
+  "include": ["journal/static/journal/src/**/*.ts"],
+  "exclude": ["node_modules", "venv"]
+}

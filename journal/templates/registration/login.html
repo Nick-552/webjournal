@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в систему</title>
+    <link rel="stylesheet" href="{% static 'journal/styles.css' %}">
+</head>
+<body>
+    <main class="auth-wrapper">
+        <section class="card auth-card">
+            <h1>Вход в WebJournal</h1>
+            <form method="post" class="stack-form">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Войти</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
